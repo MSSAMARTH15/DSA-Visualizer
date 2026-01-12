@@ -1,8 +1,14 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My DSA Visualizer</title>
+    <title>Array Reverse Visualizer</title>
     <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background: #f0f2f5;
+        }
         .bar { 
             display: inline-block; 
             margin: 5px; 
@@ -10,15 +16,47 @@
             color: white;
             text-align: center;
             transition: all 0.5s ease;
+            border-radius: 4px 4px 0 0;
+            font-weight: bold;
         }
+        .controls {
+            margin: 20px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        button {
+            padding: 12px 24px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover { transform: scale(1.05); }
+        #resetBtn { background: #ddd; }
+        #reverseBtn { background: #007bff; color: white; }
+        #speedValue { font-weight: bold; color: #007bff; }
     </style>
 </head>
- 
+
 <body>
-    <h1>Array Reverse Visualizer</h1>
+    <h1>🔄 Array Reverse Visualizer</h1>
+    <div style="font-size: 18px; margin-bottom: 10px;">
+        Two-pointer technique • O(n) time • <span id="status">Ready</span>
+    </div>
+    
     <div id="bars"></div>
-    <button onclick="resetArray()" style="background:#ddd;">Reset</button>
-    <button onclick="reverseIt()">Reverse Array</button>
+    
+    <div class="controls">
+        <div>Speed: 
+            <input type="range" id="speedSlider" min="200" max="2000" value="1000" style="width: 200px;">
+            <span id="speedValue">1.0s</span>
+        </div><br>
+        <button id="resetBtn" onclick="resetArray()">🔄 Reset</button>
+        <button id="reverseBtn" onclick="reverseIt()">▶️ Reverse Array</button>
+    </div>
 
 <script>
     let bars = [50, 30, 80, 20, 60, 10];
@@ -32,22 +70,31 @@
             const bar = document.createElement("div");
             bar.className = "bar";
             bar.style.height = height + "px";
-            bar.style.backgroundColor = ['red','blue','green','orange','purple','pink'][i];
+            bar.style.backgroundColor = ['#ff6b6b','#4ecdc4','#45b7d1','#96ceb4','#feca57','#ff9ff3'][i];
             bar.textContent = height;
+            bar.style.lineHeight = height + "px";
             container.appendChild(bar);
         });
+        
+        document.getElementById("status").textContent = `Array: [${bars.join(', ')}]`;
     }
 
-    showBars();
+    // Speed slider listener
+    document.getElementById('speedSlider').addEventListener('input', function() {
+        document.getElementById('speedValue').textContent = 
+            (this.value / 1000).toFixed(1) + 's';
+    });
 
     function resetArray() {
         bars = [...originalBars];
+        document.getElementById("status").textContent = "Ready";
         showBars();
     }
 
     function reverseIt() {
         let left = 0;
         let right = bars.length - 1;
+        document.getElementById("status").textContent = "Reversing...";
 
         function swap() {
             if (left < right) {
@@ -56,15 +103,18 @@
                 bars[right] = temp;
 
                 showBars();
-
                 left++;
                 right--;
-                setTimeout(swap, 1000);
+                setTimeout(swap, document.getElementById('speedSlider').value);
+            } else {
+                document.getElementById("status").textContent = "Complete!";
             }
         }
-
         swap();
     }
+
+    // Initial load
+    showBars();
 </script>
 </body>
 </html>
