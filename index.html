@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My DSA Visualizer</title>
+    <style>
+        .bar { 
+            display: inline-block; 
+            margin: 5px; 
+            width: 40px; 
+            color: white;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+    </style>
+</head>
+ 
+<body>
+    <h1>Array Reverse Visualizer</h1>
+    <div id="bars"></div>
+    <button onclick="resetArray()" style="background:#ddd;">Reset</button>
+    <button onclick="reverseIt()">Reverse Array</button>
+
+<script>
+    let bars = [50, 30, 80, 20, 60, 10];
+    const originalBars = [50, 30, 80, 20, 60, 10];
+
+    function showBars() {
+        const container = document.getElementById("bars");
+        container.innerHTML = "";
+
+        bars.forEach((height, i) => {
+            const bar = document.createElement("div");
+            bar.className = "bar";
+            bar.style.height = height + "px";
+            bar.style.backgroundColor = ['red','blue','green','orange','purple','pink'][i];
+            bar.textContent = height;
+            container.appendChild(bar);
+        });
+    }
+
+    showBars();
+
+    function resetArray() {
+        bars = [...originalBars];
+        showBars();
+    }
+
+    function reverseIt() {
+        let left = 0;
+        let right = bars.length - 1;
+
+        function swap() {
+            if (left < right) {
+                let temp = bars[left];
+                bars[left] = bars[right];
+                bars[right] = temp;
+
+                showBars();
+
+                left++;
+                right--;
+                setTimeout(swap, 1000);
+            }
+        }
+
+        swap();
+    }
+</script>
+</body>
+</html>
